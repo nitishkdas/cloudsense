@@ -31,9 +31,9 @@ const Dashboard = ({
         {/* Header */}
         <header className="bg-card border-b border-border px-8 py-4 flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold text-foreground">Dashboard</h2>
+            <h2 className="text-xl font-bold text-foreground">CloudSense Dashboard</h2>
             <p className="text-sm text-muted-foreground">
-              {selectedDevice ? `Monitoring ${selectedDevice}` : 'Overview'}
+              {selectedDevice ? `Monitoring ${selectedDevice}` : 'Real-time IoT Sensor Monitoring'}
             </p>
           </div>
           

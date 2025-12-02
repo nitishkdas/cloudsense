@@ -9,7 +9,7 @@ const Sidebar = ({ devices, selectedDevice, onDeviceSelect, sensorData, now }) =
         <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground">
           <Activity className="h-5 w-5" />
         </div>
-        <span className="font-bold text-lg tracking-tight">IoT Monitor</span>
+        <span className="font-bold text-lg tracking-tight">CloudSense</span>
       </div>
 
       <div className="flex-1 overflow-y-auto py-4">
