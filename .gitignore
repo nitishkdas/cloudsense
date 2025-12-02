@@ -1,0 +1,56 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+backend/.venv/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build outputs
+frontend/build/
+backend/dist/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+
+# MongoDB data
+mongodb_data/
+
+# Mosquitto data
+mosquitto/data/
+mosquitto/log/
+
+IoT_PRD.md
+PRODUCTION.md
+QUICKSTART.md
+docker-compose.minimal.yml
+docker-compose.prod.yml
+
+nginx/iot-dashboard-minimal.conf
+nginx/iot-dashboard.conf
