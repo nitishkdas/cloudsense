@@ -18,7 +18,7 @@ services:
       dockerfile: Dockerfile
     container_name: iot_backend
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000" 
     env_file:
       - ./backend/.env
     environment:
@@ -31,19 +31,6 @@ services:
     restart: unless-stopped
     volumes:
       - ./backend:/app
-
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: iot_frontend
-    ports:
-      - "80:80"
-    depends_on:
-      - backend
-    networks:
-      - iot_network
-    restart: unless-stopped
 
 networks:
   iot_network:
