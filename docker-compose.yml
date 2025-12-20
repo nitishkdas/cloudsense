@@ -1,7 +1,7 @@
 services:
   mosquitto:
     image: eclipse-mosquitto:latest
-    container_name: iot_mosquitto
+    container_name: cloudsense_mosquitto
     ports:
       - "1883:1883"
     volumes:
@@ -14,14 +14,14 @@ services:
       - MQTT_PASSWORD=${MQTT_PASSWORD:-changeme123}
     entrypoint: ["/bin/sh", "/init-mosquitto.sh"]
     networks:
-      - iot_network
+      - cloudsense_network
     restart: unless-stopped
 
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: iot_backend
+    container_name: cloudsense_backend
     ports:
       - "127.0.0.1:8000:8000" 
     env_file:
@@ -32,11 +32,11 @@ services:
     depends_on:
       - mosquitto
     networks:
-      - iot_network
+      - cloudsense_network
     restart: unless-stopped
     volumes:
       - ./backend:/app
 
 networks:
-  iot_network:
+  cloudsense_network:
     driver: bridge
