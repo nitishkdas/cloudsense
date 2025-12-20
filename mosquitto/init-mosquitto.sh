@@ -5,8 +5,16 @@
 # Ensure directories exist and are writable
 mkdir -p /mosquitto/log
 mkdir -p /mosquitto/config
-chmod 755 /mosquitto/log
+mkdir -p /mosquitto/data
+
+# Make log directory writable by all (needed for mounted volumes)
+chmod 777 /mosquitto/log
 chmod 755 /mosquitto/config
+chmod 755 /mosquitto/data
+
+# Ensure log file can be created and written to
+touch /mosquitto/log/mosquitto.log 2>/dev/null || true
+chmod 666 /mosquitto/log/mosquitto.log 2>/dev/null || true
 
 if [ ! -f /mosquitto/config/passwd ] && [ -n "$MQTT_USERNAME" ] && [ -n "$MQTT_PASSWORD" ]; then
     echo "🔐 Creating MQTT password file..."
