@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     mqtt_broker: str = os.getenv("MQTT_BROKER", "mosquitto")
     mqtt_port: int = int(os.getenv("MQTT_PORT", "1883"))
     mqtt_topic: str = "sensors/+/data"
+    mqtt_username: Optional[str] = os.getenv("MQTT_USERNAME", None)
+    mqtt_password: Optional[str] = os.getenv("MQTT_PASSWORD", None)
     
     # MongoDB Configuration
     mongodb_url: str = os.getenv("MONGODB_URL", "mongodb://mongodb:27017")

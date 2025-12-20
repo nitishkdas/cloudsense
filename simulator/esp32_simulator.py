@@ -91,18 +91,24 @@ class MQTTSimulator:
     MQTT client for publishing simulated sensor data.
     """
     
-    def __init__(self, broker: str, port: int = 1883):
+    def __init__(self, broker: str, port: int = 1883, username: str = None, password: str = None):
         """
         Initialize the MQTT simulator.
         
         Args:
             broker: MQTT broker hostname
             port: MQTT broker port
+            username: MQTT username (optional)
+            password: MQTT password (optional)
         """
         self.broker = broker
         self.port = port
         self.client = mqtt.Client(client_id=f"simulator_{random.randint(1000, 9999)}")
         self.connected = False
+        
+        # Set MQTT authentication if credentials are provided
+        if username and password:
+            self.client.username_pw_set(username, password)
         
         self.client.on_connect = self._on_connect
         self.client.on_disconnect = self._on_disconnect
@@ -184,6 +190,16 @@ def main():
         default="esp",
         help="Device ID prefix (default: esp)"
     )
+    parser.add_argument(
+        "--username", "-u",
+        default=None,
+        help="MQTT username (optional, required if broker uses authentication)"
+    )
+    parser.add_argument(
+        "--password", "-w",
+        default=None,
+        help="MQTT password (optional, required if broker uses authentication)"
+    )
     
     args = parser.parse_args()
     
@@ -209,7 +225,7 @@ def main():
     print()
     
     # Create MQTT client
-    mqtt_sim = MQTTSimulator(args.broker, args.port)
+    mqtt_sim = MQTTSimulator(args.broker, args.port, args.username, args.password)
     
     if not mqtt_sim.connect():
         print()

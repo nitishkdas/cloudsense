@@ -8,6 +8,11 @@ services:
       - ./mosquitto/config:/mosquitto/config
       - ./mosquitto/data:/mosquitto/data
       - ./mosquitto/log:/mosquitto/log
+      - ./mosquitto/init-mosquitto.sh:/init-mosquitto.sh
+    environment:
+      - MQTT_USERNAME=${MQTT_USERNAME:-iot_user}
+      - MQTT_PASSWORD=${MQTT_PASSWORD:-changeme123}
+    entrypoint: ["/bin/sh", "/init-mosquitto.sh"]
     networks:
       - iot_network
     restart: unless-stopped

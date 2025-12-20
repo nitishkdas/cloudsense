@@ -38,6 +38,12 @@ class MQTTHandler:
         self.client = mqtt.Client(client_id="iot_backend", protocol=mqtt.MQTTv311)
         self.is_connected = False
         self.loop = None  # Main event loop reference
+        
+        # Set MQTT authentication if credentials are provided
+        if settings.mqtt_username and settings.mqtt_password:
+            self.client.username_pw_set(settings.mqtt_username, settings.mqtt_password)
+            logger.info("MQTT authentication enabled")
+        
         self._setup_callbacks()
     
     def _setup_callbacks(self) -> None:
